@@ -1,0 +1,287 @@
+/* Página de listagem de produtos - EstoqueON
+   Estilo só por seletores de elemento: o HTML/PHP não foi alterado */
+
+:root {
+    --cor-principal: #011438;
+    --cor-secundaria: #0a7cff;
+    --cor-secundaria-escura: #0866d6;
+    --cor-destaque: #1cc0ff;
+    --cor-fundo: #eef2f7;
+    --cor-card: #ffffff;
+    --cor-texto: #1b2a41;
+    --cor-texto-suave: #6b7a90;
+    --cor-borda: #dde4ee;
+    --cor-linha-hover: #f5f9ff;
+    --cor-botao-hover: #d6e8ff;
+    --cor-alerta-fundo: #fde6e4;
+    --espaco-lateral: 36px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0 var(--espaco-lateral) 40px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.conteudo{
+    padding: 9px;
+} 
+
+body::before {
+    content: "";
+    display: flex;
+    align-items: center;
+    height: 72px; /* Mantém a altura total da navbar */
+    margin: 0 calc(var(--espaco-lateral) * -1) 32px;
+    background: var(--cor-principal) url("http://localhost/EstoqueON/assets/images/logo_h.png") no-repeat var(--espaco-lateral) center / auto 75px;
+    cursor: pointer; 
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+br { display: none; }
+
+/* Botão "Novo Produto" (link direto do body) */
+.conteudo > a {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background: var(--cor-secundaria);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background .15s;
+}
+
+body > a:hover { background: var(--cor-secundaria-escura); }
+
+a:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* ---------- Tabela ---------- */
+table {
+    width: 100%;
+    border: 1px solid var(--cor-borda);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--cor-card);
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 13px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--cor-borda);
+    text-align: left;
+}
+
+th {
+    background: var(--cor-principal);
+    color: #fff;
+    border-bottom: 0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+th:first-child { border-top-left-radius: 11px; }
+th:last-child { border-top-right-radius: 11px; }
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: 11px; }
+tbody tr:last-child td:last-child { border-bottom-right-radius: 11px; }
+tbody tr:hover td { background: var(--cor-linha-hover); }
+
+/* Colunas: ID, nome, descrição, valor e quantidades */
+td:nth-child(1) { width: 60px; color: var(--cor-texto-suave); }
+td:nth-child(2) { font-weight: 600; }
+td:nth-child(3) { color: var(--cor-texto-suave); }
+th:nth-child(5),
+td:nth-child(5) { text-align: right; }
+th:nth-child(6),
+td:nth-child(6),
+th:nth-child(7),
+td:nth-child(7) { text-align: center; }
+
+/* Ações (editar e excluir) */
+th:last-child { text-align: center; }
+td:last-child { text-align: center; white-space: nowrap; }
+
+td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0 2px;
+    background: var(--cor-fundo);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background .15s;
+}
+
+td:last-child a:hover { background: var(--cor-botao-hover); }
+td:last-child a[href^="excluir"]:hover { background: var(--cor-alerta-fundo); }
+
+/* Mensagem de tabela vazia (fica depois das regras de coluna para sobrescrevê-las) */
+td[colspan] {
+    width: auto;
+    padding: 40px 16px;
+    color: var(--cor-texto-suave);
+    font-weight: 400;
+    text-align: center;
+    white-space: normal;
+}
+
+/* ---------- Filtro Avançado ---------- */
+.form-filtro {
+    background: var(--cor-card);
+    padding: 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.campos-filtro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.form-filtro input,
+.form-filtro select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-filtro input:focus,
+.form-filtro select:focus {
+    border-color: var(--cor-secundaria);
+}
+
+.acoes-filtro {
+    display: flex;
+    gap: 10px;
+}
+
+.form-filtro button, 
+.form-filtro a.btn-limpar {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.15s;
+}
+
+.form-filtro button[type="submit"] {
+    background: var(--cor-secundaria);
+    color: #fff;
+}
+
+.form-filtro button[type="submit"]:hover {
+    background: var(--cor-secundaria-escura);
+}
+
+.form-filtro a.btn-limpar {
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.form-filtro a.btn-limpar:hover {
+    background: var(--cor-alerta-fundo);
+    border-color: #f5c2c0;
+    color: #d32f2f;
+}
+
+/* Fotos dos produtos */
+
+.foto-produto {
+    width: 30px;  /* Largura */
+    height: 30px; /* Altura */
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--cor-borda);
+}
+
+.foto-produto {
+    cursor: pointer;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+.foto-produto:hover {
+    transform: scale(1.08);
+}
+
+.modal-foto {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(1, 20, 56, 0.75);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-conteudo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow: auto;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 900px) {
+    :root { --espaco-lateral: 16px; }
+
+    body::before {
+        padding-left: 72px;
+        background-position: var(--espaco-lateral) center;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

@@ -1,0 +1,137 @@
+/* Tela de login - EstoqueON (somente visual) */
+
+:root {
+    --cor-principal: #011438;
+    --cor-secundaria: #0a7cff;
+    --cor-secundaria-escura: #0866d6;
+    --cor-destaque: #1cc0ff;
+    --cor-fundo: #eef2f7;
+    --cor-card: #ffffff;
+    --cor-texto: #1b2a41;
+    --cor-texto-suave: #6b7a90;
+    --cor-borda: #dde4ee;
+    --cor-foco: rgba(10, 124, 255, .18);
+    --cor-grade: rgba(1, 20, 56, .045);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.login-pagina {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    /* Fundo corporativo: brilhos suaves de azul + grade bem discreta */
+    background-color: var(--cor-fundo);
+    background-image:
+        radial-gradient(circle at 12% 15%, rgba(10, 124, 255, .16), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(1, 20, 56, .16), transparent 50%),
+        linear-gradient(var(--cor-grade) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    color: var(--cor-texto);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Caixa central ---------- */
+.login-caixa {
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(1, 20, 56, .12);
+}
+
+/* Faixa azul-marinho com a logo (mesma cor do fundo da imagem) */
+.login-topo {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    background: var(--cor-principal);
+}
+
+.login-topo img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    mix-blend-mode: lighten; /* funde o fundo da imagem com a faixa */
+}
+
+/* ---------- Formulário ---------- */
+.login-form { padding: 28px 32px 32px; }
+
+.login-titulo {
+    margin-bottom: 22px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.campo { margin-bottom: 18px; }
+
+.campo-rotulo {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.campo-input:hover { border-color: #c3cfdf; }
+
+.campo-input:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px var(--cor-foco);
+}
+
+/* ---------- Botão ---------- */
+.botao-entrar {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    background: var(--cor-secundaria);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.botao-entrar:hover { background: var(--cor-secundaria-escura); }
+
+.botao-entrar:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.mensagem-login{
+    color: red;
+    font-weight: bold;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 480px) {
+    .login-form { padding: 24px 20px 28px; }
+}

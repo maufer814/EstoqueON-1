@@ -1,0 +1,306 @@
+/* =========================================================
+   ESTOQUEON - CADASTRO DE PRODUTOS
+   ========================================================= */
+
+:root {
+    --cor-principal: #011438;
+    --cor-secundaria: #0a7cff;
+    --cor-destaque: #1cc0ff;
+    --cor-fundo: #eef2f7;
+    --cor-card: #ffffff;
+    --cor-texto: #1b2a41;
+    --cor-texto-suave: #6b7a90;
+    --cor-borda: #dde4ee;
+    --cor-alerta: #e5483c;
+    --cor-sucesso: #168a4a;
+
+    --espaco-lateral: 36px;
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 36px 40px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body::before {
+    content: "";
+    display: block;
+    width: calc(100% + (var(--espaco-lateral) * 2));
+    height: 72px;
+
+    margin-left: calc(var(--espaco-lateral) * -1);
+    margin-bottom: 32px;
+    overflow-x: hidden;
+    
+    background-color: var(--cor-principal);
+    background-image: url("http://localhost/EstoqueON/assets/images/logo_h.png");
+    background-repeat: no-repeat;
+    background-position: 36px center;
+    background-size: auto 75px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+h2 {
+    
+}
+
+.titulo{
+    text-align: center;
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 12px;
+    
+    color: var(--cor-principal);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+form {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 32px 36px;
+
+    background: var(--cor-card);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+
+    box-shadow: 0 4px 16px rgba(1, 20, 56, 0.06);
+}
+
+.btnCad{
+    background-color: var(--cor-sucesso);
+}
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    margin-bottom: 50px;
+}
+
+/* Título do campo */
+
+.campo label {
+    margin-bottom: 10px;
+
+    color: var(--cor-texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Inputs e Select */
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 13px;
+
+    background: #ffffff;
+    color: var(--cor-texto);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* =========================================================
+   FOCO NOS CAMPOS
+   ========================================================= */
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--cor-secundaria);
+
+    box-shadow: 0 0 0 3px rgba(10, 124, 255, 0.12);
+}
+
+/* =========================================================
+   BOTÃO CADASTRAR
+   ========================================================= */
+
+button[type="submit"] {
+    width: 100%;
+    height: 46px;
+
+    margin-top: -4px;
+
+    background: var(--cor-sucesso);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+button[type="submit"]:hover {
+    background: #0866d6;
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   LINK - VER PRODUTOS
+   ========================================================= */
+
+body > a {
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 18px auto 0;
+    padding: 12px;
+
+    background: var(--cor-secundaria);
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition: background 0.15s ease;
+}
+
+body > a:hover {
+    background: #0866d6;
+}
+
+/* =========================================================
+   MENSAGENS DE ERRO / SUCESSO
+   ========================================================= */
+
+body > div {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 15px auto 0;
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 0 16px 30px;
+    }
+
+    body::before {
+        height: 64px;
+
+        margin: 0 -16px 25px;
+        padding-left: 70px;
+
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    form {
+        padding: 26px 20px;
+    }
+
+    .campo {
+        margin-bottom: 22px;
+    }
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+}
+
+.logo-link img {
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+}
+
+.logo-link span {
+    font-size: 20px;
+    font-weight: 800;
+}

@@ -1,0 +1,220 @@
+
+/* =========================================================
+   ESTOQUEON - EDITAR PRODUTOS
+   ========================================================= */
+
+:root {
+    --cor-principal: #011438;
+    --cor-secundaria: #0a7cff;
+    --cor-destaque: #1cc0ff;
+    --cor-fundo: #eef2f7;
+    --cor-card: #ffffff;
+    --cor-texto: #1b2a41;
+    --cor-texto-suave: #6b7a90;
+    --cor-borda: #dde4ee;
+    --cor-alerta: #e5483c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: Arial, sans-serif;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(1, 20, 56, 0.08);
+}
+
+h2 {
+    color: var(--cor-principal);
+    font-size: 24px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form > label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(10, 124, 255, 0.10);
+}
+
+/* Foto atual */
+
+.foto-atual {
+    display: flex;
+    align-items: center;
+    min-height: 100px;
+    padding: 12px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+}
+
+.foto-atual img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
+.foto-atual span {
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+}
+
+/* Upload de imagem */
+
+.upload-foto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upload-foto input[type="file"] {
+    display: none;
+}
+
+.upload-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 2px dashed var(--cor-secundaria);
+    border-radius: 10px;
+    background-color: var(--cor-fundo);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-area:hover {
+    background-color: #e2edff;
+    border-color: var(--cor-destaque);
+}
+
+.upload-icone {
+    font-size: 30px;
+}
+
+.upload-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.upload-texto strong {
+    color: var(--cor-principal);
+    font-size: 14px;
+}
+
+.upload-texto small {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+}
+
+.upload-botao {
+    padding: 10px 14px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.upload-info {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Botão de atualização */
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: var(--cor-principal);
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .upload-area {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .upload-texto {
+        min-width: 120px;
+    }
+
+    .upload-botao {
+        width: 100%;
+        text-align: center;
+    }
+}
